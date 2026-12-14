@@ -14,6 +14,18 @@ The Windows manager is native-compiled, with installer source and generated buil
 
 The paired upgrade accepts only the **exact accepted public 1.2.43 set with all four MODs**. Before adding/removing/enabling/disabling MODs or uninstalling the runtime, perform the paired rollback to 1.2.43 and use its matching manager and supported rollback route. Arbitrary fresh installation/uninstall is not offered. No new Mac build is provided.
 
+## Separate candidate: runtime 1.2.60 Test3
+
+**The current matched release above remains 1.2.59.** Test3 is a prerelease for firmware **1.3.18.1 / Windows x86_64**, built on **2026-12-02** and published on **2026-12-14**. This round has offline validation only; camera installation, reboot, Pixel Shift capture and AF-C acceptance remain pending. No new Mac build is included.
+
+| Candidate download | Scope |
+|---|---|
+| [Signed Windows Test3 bundle](https://github.com/Jimmy6Smiles/Hasselblad-X2DII-Extensions/releases/tag/runtime-1.2.60-upgrade159-preserve-mods-test3) | Runtime 1.2.60; preserve the registered MOD set when upgrading from verified 1.2.59 |
+
+With OEM firmware unchanged at 1.3.18.1, this upgrade does **not** require uninstalling every MOD first. It preserves Pixel Shift and the other registered MODs; it does **not** install standalone AF-C automatically. The five packages in `mods` are choices, not automatic installs. After runtime acceptance, switch between Pixel Shift and standalone AF-C only by explicitly uninstalling one, rebooting/confirming, then installing the other; the pair is mutually exclusive.
+
+See the [Test3 notes, preserved-setting scope and recovery limits](docs/RELEASE_1.2.60_TEST3_EN.md) and [Test3 upgrade steps](INSTALL_UPGRADE_EN.md#test3-runtime-only-upgrade-on-unchanged-oem-firmware). An unfinished Test2 replacement transaction must first be recovered/rolled back with its original Test2 package and PC archive.
+
 ## Read before installing or updating firmware
 
 Disconnects, installation failures and recovery issues across users' computers are not fully resolved. The author currently has limited spare time and cannot provide individual remote troubleshooting for every user. Early testing is recommended for users who can use AI tools to understand logs and recovery steps; users who prefer a trouble-free experience should wait. AI assistance is not a guarantee of correctness.

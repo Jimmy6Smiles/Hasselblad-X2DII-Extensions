@@ -8,6 +8,21 @@ Disconnections, installation failures and recovery issues across different users
 
 This is unofficial, experimental software. Its GitHub Release status does not imply universal compatibility or trouble-free operation. Back up your photos and keep the battery adequately charged. The manager does not automatically take photos or restart the camera; follow its explicit instructions for manual actions.
 
+## Test3: runtime-only upgrade on unchanged OEM firmware
+
+The [signed Windows runtime 1.2.60 Test3 bundle](https://github.com/Jimmy6Smiles/Hasselblad-X2DII-Extensions/releases/tag/runtime-1.2.60-upgrade159-preserve-mods-test3) is a separate prerelease for X2D II 100C / OEM firmware **1.3.18.1**. Build date: **2026-12-02**; publication date: **2026-12-14**. The current 1.2.59 set and older download entries remain available. This round has no Test3 physical-camera acceptance or new Mac build.
+
+**Upgrading verified runtime 1.2.59→1.2.60 on the same OEM firmware does not require uninstalling every MOD first.** This is distinct from changing the camera's OEM firmware in the next section.
+
+1. Extract the complete Test3 bundle. Exit Phocus and other managers, finish saving photos, and keep the camera powered in USB Phocus mode with normal live view.
+2. Read state and choose **Upgrade runtime from 1.2.59 / recover** (`从 1.2.59 升级公共接口／恢复`). The manager checks versions, factory backups, loaded components and transaction ownership. Pixel Shift and the other existing MOD registrations and payloads are retained; standalone AF-C is not added automatically. Unknown configurations or unfinished transactions stop rather than being forcibly overwritten.
+3. Shut down and restart manually only when prompted, then reconnect and finish the same transaction on the same PC. Keep backups, logs and the original package. If command completion is uncertain, re-read state; do not reinstall or replay the command.
+4. After runtime acceptance, choose features explicitly. The five entries in `mods` do not install themselves. Pixel Shift already includes electronic-shutter AF-C. To switch to standalone AF-C, explicitly uninstall Pixel Shift, reboot/confirm, then install standalone AF-C; reverse those steps to switch back. The pair is mutually exclusive, and the manager never removes the other one on your behalf.
+
+Setting scope: the installed filter recipe subset, selection and strength are preserved. Multiple Exposure restores four idle preferences: count, blend mode, retention and after-shoot behavior, without restoring an old capture job. Pixel Shift's initial delay and stay-after-capture preference retain their normal boot defaults; this update adds no cross-reboot persistence for them.
+
+An unfinished Test2 AF-C replacement transaction must first be recovered/rolled back using its original Test2 bundle and PC archive. See the [Test3 notes](docs/RELEASE_1.2.60_TEST3_EN.md) for rollback boundaries and validation scope. The **Current 1.2.59 paired upgrade** section below still describes the original 1.2.59 manager, not this Test3 route.
+
 ## Before updating the camera's OEM firmware
 
 **Uninstall the old MODs and shared runtime before updating firmware.**
